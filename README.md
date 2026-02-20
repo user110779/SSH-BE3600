@@ -20,6 +20,9 @@
 ---
 
 універсальна команда
+
+* ** echo "127.0.0.1 data.mistat.xiaomi.com log.ad.xiaomi.com stat.miwifi.com api.miwifi.com" >> /etc/hosts && killall -9 miwifi-logd milog stat_chain 2>/dev/null; sync && echo 3 > /proc/sys/vm/drop_caches && free -m && echo "Temp: $(( $(cat /sys/class/thermal/thermal_zone0/temp) / 1000 ))°C"
+
 * ** echo "127.0.0.1 data.mistat.xiaomi.com log.ad.xiaomi.com stat.miwifi.com api.miwifi.com" >> /etc/hosts && killall -9 miwifi-logd milog stat_chain; sync && echo 3 > /proc/sys/vm/drop_caches && free -m && echo "Temp: $(cat /sys/class/thermal/thermal_zone0/temp | cut -c1-2)°C" ;
 або
 * ** echo "192.168.31.254 data.mistat.xiaomi.com log.ad.xiaomi.com stat.miwifi.com api.miwifi.com" >> /etc/hosts && for p in miwifi-logd milog stat_chain; do killall -STOP $p || killall -9 $p; done && sync && echo 3 > /proc/sys/vm/drop_caches && free -m && echo "Temp: $(cat /sys/class/thermal/thermal_zone0/temp | cut -c1-2)°C"
